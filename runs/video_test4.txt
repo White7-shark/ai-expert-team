@@ -1,0 +1,23 @@
+REQUEST: Build a price calculator, one part per expert
+
+[   0.0s] ROUND   1
+[   7.2s] TEST    part 1 by coder: FAIL
+[  12.6s] TEST    part 2 by generalist: FAIL
+[  15.7s] TEST    part 3 by freethinker: PASS
+[  15.7s] RETRY   only the failed parts go to a new expert
+[  15.7s] ROUND   2
+[  19.0s] TEST    part 1 by generalist: PASS
+[  30.5s] TEST    part 2 by freethinker: PASS
+[  30.5s] COLLATE joined 3 parts: PASS
+
+FINAL PROGRAM:
+def parse_price(text):
+    price = float(text.replace(',', '').strip('$'))
+    return price
+
+def apply_discount(price, percent):
+    discounted_price = price - (price * (percent / 100))
+    return round(discounted_price, 2)
+
+def format_price(price):
+    return '${:,.2f}'.format(price)

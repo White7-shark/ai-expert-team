@@ -1,0 +1,43 @@
+REQUEST: My Python script is frozen. How do I kill the process on Linux? 
+
+[   5.3s] ROUTER  coding -> coder, generalist, freethinker
+[   5.3s] ROUND   1
+[  61.6s] DRAFT   coder finished
+[  86.4s] DRAFT   generalist finished
+[ 126.9s] DRAFT   freethinker finished
+[ 130.3s] REVIEW  generalist approves coder
+[ 135.3s] REVIEW  coder approves generalist
+[ 142.8s] REVIEW  coder approves freethinker
+[ 161.1s] VOTE    coder votes for coder
+[ 170.8s] VOTE    generalist votes for coder
+[ 181.5s] VOTE    freethinker votes for coder
+[ 181.6s] WINNER  coder
+
+FINAL ANSWER:
+To kill a frozen Python script on Linux, you can use the `kill` command. Here's how you can do it:
+
+1. **Find the Process ID (PID):** First, you need to find the PID of the process that is running your script. You can use the `ps` command for this purpose.
+
+   ```bash
+   ps aux | grep python
+   ```
+
+   This will list all processes that contain "python" in their name. Look for the line with your script's name and note down the PID (the first column).
+
+2. **Kill the Process:** Once you have the PID, you can kill the process using the `kill` command.
+
+   ```bash
+   kill -9 <PID>
+   ```
+
+   Replace `<PID>` with the actual PID of your script.
+
+3. **Verify the Kill:** You can verify that the process has been killed by checking the list of processes again.
+
+   ```bash
+   ps aux | grep python
+   ```
+
+   If the process is no longer listed, it means it has been successfully terminated.
+
+Note: Using `kill -9` will forcefully terminate the process. Be cautious when using this command as it can lead to data loss or corruption if not used carefully.

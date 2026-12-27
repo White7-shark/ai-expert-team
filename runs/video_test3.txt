@@ -1,0 +1,14 @@
+REQUEST: A water tank holds 240 litres. One pipe fills it at 18 litres a minute. A leak drains 6 litres a minute. The tank starts one quarter full. How many minutes until it is full? 
+
+[   6.1s] ROUTER  logic -> thinker, coder, generalist
+[   6.1s] ROUND   1
+[  66.9s] DRAFT   thinker finished
+[  79.5s] DRAFT   coder finished
+[ 104.8s] DRAFT   generalist finished
+[ 104.8s] ANSWER  thinker: 15
+[ 104.8s] ANSWER  coder: 6
+[ 104.8s] ANSWER  generalist: 15
+[ 104.8s] AGREED  2 of 3 say 15
+
+FINAL ANSWER:
+15

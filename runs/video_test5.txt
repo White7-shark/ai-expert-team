@@ -1,0 +1,18 @@
+REQUEST: When was the Eiffel Tower completed, and how tall is it? 
+
+[   4.5s] ROUTER  facts -> generalist, freethinker, coder
+[  50.2s] SOURCE  checked online: Eiffel Tower
+[  50.2s] ROUND   1
+[  60.0s] DRAFT   generalist finished
+[  78.5s] DRAFT   freethinker finished
+[ 101.9s] DRAFT   coder finished
+[ 111.5s] REVIEW  freethinker approves generalist
+[ 121.0s] REVIEW  generalist approves freethinker
+[ 121.8s] REVIEW  generalist approves coder
+[ 123.5s] VOTE    generalist votes for generalist
+[ 125.6s] VOTE    freethinker votes for generalist
+[ 130.2s] VOTE    coder votes for freethinker
+[ 130.2s] WINNER  generalist
+
+FINAL ANSWER:
+The Eiffel Tower was completed in 1889. It is approximately 330 meters (1,083 feet) tall.
