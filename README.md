@@ -20,3 +20,7 @@ A router sends each request to a team of local open models. They draft, test or 
 - Set `n_threads` in `experts.py` to your number of processor cores.
 - Check each model's license page. Qwen2.5-Coder-3B has a different license from the others.
 - You are responsible for how you use an uncensored model.
+
+## License
+
+The code is under the MIT License (see `LICENSE`). The AI models are not included and have their own licenses.
