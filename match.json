@@ -1,0 +1,5 @@
+[
+ {"id":"round1","kind":"coding","question":"def calculate(text: str) -> float:\n    \"\"\"Work out a sum written as text. Support + - * / , brackets,\n    decimals, spaces and negative numbers. Do not use eval or exec.\n    >>> calculate('2 + 3 * 4')\n    14.0\n    >>> calculate('(2 + 3) * 4')\n    20.0\n    >>> calculate('-3 + 10 / 4')\n    -0.5\n    \"\"\"\n"},
+ {"id":"round2","kind":"writing","question":"Write a movie villain speech. Rules: exactly 5 sentences, under 60 words, use the word gravity, and make the last sentence a question."},
+ {"id":"round3","kind":"fact","question":"In the output of the Linux command ps aux, which column number contains the process ID? Reply with the number only."}
+]

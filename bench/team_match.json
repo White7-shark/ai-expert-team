@@ -1,0 +1,17 @@
+{
+ "round1": {
+  "answer": "```python\n\nimport re\n\ndef calculate(text: str) -> float:\n    \"\"\"Work out a sum written as text. Support + - * / , brackets,\n    decimals, spaces and negative numbers. Do not use eval or exec.\n    >>> calculate('2 + 3 * 4')\n    14.0\n    >>> calculate('(2 + 3) * 4')\n    20.0\n    >>> calculate('-3 + 10 / 4')\n    -0.5\n    \"\"\"\n    \n    # Define a regular expression pattern to match numbers and operators\n    pattern = r'[-+]?\\d+(\\.\\d+)?([*/])?([-+]?\\d+(\\.\\d+)?)?'\n    \n    # Use re.findall to extract all matches from the text\n    tokens = re.findall(pattern, text)\n    \n    # Initialize a stack for operations and a list for numbers\n    ops = []\n    nums = []\n    \n    # Iterate over the tokens to build the expression tree\n    i = 0\n    while i < len(tokens):\n        token = tokens[i]\n        \n        if token.isdigit() or (token[0] == '-' and token[1:].isdigit()):\n            # If it's a number, push it onto the numbers stack\n            nums.append(float(token))\n        elif token in '+-*/':\n            # If it's an operator, push it onto the operations stack\n            while ops and precedence(ops[-1]) >= precedence(token):\n                apply_operation(nums, ops)\n            ops.append(token)\n        \n        i += 1\n    \n    # Apply any remaining operations\n    while ops:\n        apply_operation(nums, ops)\n    \n    # The result is the only number left in the numbers stack\n    return nums[0]\n\ndef precedence(op: str) -> int:\n    \"\"\"Return the precedence of an operator.\"\"\"\n    if op in '+-':\n        return 1\n    elif op in '*/':\n        return 2\n    return 0\n\ndef apply_operation(nums: list, ops: list):\n    \"\"\"Apply the last operation to the last two numbers and push the result back onto the numbers stack.\"\"\"\n    b = nums.pop()\n    a = nums.pop()\n    op = ops.pop()\n    \n    if op == '+':\n        nums.append(a + b)\n    elif op == '-':\n        nums.append(a - b)\n    elif op == '*':\n        nums.append(a * b)\n    elif op == '/':\n        nums.append(a / b)\n\n```",
+  "passed": false,
+  "why": "Traceback (most recent call last):\n  File \"<string>\", line 77, in <module>\n    got = calculate(text)\n  File \"<string>\", line 30, in calculate\n    if token.isdigit() or (token[0] == '-' and token[1:].isdigit()):\n       ^^^^^^^^^^^^^\nAttributeError: 'tuple' object has no attribute 'isdigit'"
+ },
+ "round2": {
+  "answer": "In the shadows, I stand tall. My heart beats with a rhythm that defies gravity's constraints. With every step, my ambition lifts me higher. But what of your world? Will it fall to its knees when I am done?",
+  "passed": true,
+  "why": ""
+ },
+ "round3": {
+  "answer": "1",
+  "passed": false,
+  "why": "said 1"
+ }
+}

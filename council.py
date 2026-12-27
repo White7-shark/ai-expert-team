@@ -42,8 +42,10 @@ def route(request):
 
 
 def final_number(answer):
-    """The last number in an answer, used to compare maths results."""
-    numbers = re.findall(r"-?\d+(?:\.\d+)?", answer.replace(",", ""))
+    """The boxed number in an answer, or else the last one."""
+    answer = answer.replace(",", "")
+    boxed = re.findall(r"boxed\{\D*(-?\d+(?:\.\d+)?)", answer)
+    numbers = boxed or re.findall(r"-?\d+(?:\.\d+)?", answer)
     return f"{float(numbers[-1]):g}" if numbers else None
 
 
